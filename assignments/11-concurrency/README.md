@@ -4,7 +4,9 @@
 
 Introduce concurrent execution, shared state, race conditions, synchronization, and the challenges of reasoning about interleavings.
 
-**Lecture mapping:** Add the matching YouTube lecture number, title, and timestamps before starting. The playlist is the primary guide; this assignment is an original supplementary exercise.
+- **Type:** C program; compiler-output inspection only.
+- **Textbook:** CS:APP (3rd edition), chapter 12.
+- **Lecture mapping:** Record the matching YouTube lecture number, title, and timestamps in `NOTES.md` (copy [`../NOTES-TEMPLATE.md`](../NOTES-TEMPLATE.md)) before starting. The playlist is the primary guide; this assignment is an original supplementary exercise.
 
 ## Learning objectives
 
@@ -20,48 +22,34 @@ Introduce concurrent execution, shared state, race conditions, synchronization, 
 - Linux command-line basics.
 - The relevant lecture material.
 - The architecture cheatsheets in [`../../cheatsheets/`](../../cheatsheets/).
+- A working toolchain (`make doctor` reports no missing tools).
 
 ## Tasks
 
 1. Write a C program with multiple threads that update a shared counter.
 2. Observe the result with and without synchronization.
 3. Use a mutex to protect the critical section.
-4. Optionally inspect compiler-generated atomic operations for AMD64 and ARM64.
+4. Optionally inspect compiler-generated atomic operations for AMD64 and ARM64 (for example for `__atomic_fetch_add`). On AMD64 look for `lock`-prefixed instructions; on ARM64 look for `ldxr`/`stxr` loops or `ldadd`, depending on `-march`.
 
-## Architecture requirements
+## Environment requirements
 
-### AMD64
-
-- Implement the assembly portions using GNU Assembler (GAS).
-- Use the System V AMD64 ABI when interoperating with C.
-- Place the source and build instructions in an `amd64/` subdirectory when this assignment has architecture-specific directories.
-
-### ARM64 / AArch64
-
-- Implement the equivalent behavior using GNU Assembler (GAS).
-- Use AAPCS64 when interoperating with C.
-- Place the source and build instructions in an `arm64/` subdirectory when this assignment has architecture-specific directories.
-
-### Shared material
-
-Place architecture-independent C test harnesses, test data, and explanations in `common/` when that directory exists.
+- Write the program in C (`src/`) with POSIX threads and build it natively (for example `gcc -g -Wall -Wextra -pthread -o counter src/counter.c`).
+- Run it natively. ThreadSanitizer is not reliable under qemu-user.
+- For the optional atomic-operations task, compile for each architecture (`-S` or `objdump -d`); you do not need to run the ARM64 build.
 
 ## Test requirements
 
 - Use POSIX threads where available.
 - Do not assume a particular thread interleaving.
 - Run the program repeatedly and explain why one successful run does not prove correctness.
-- Use ThreadSanitizer where supported.
+- Use ThreadSanitizer (`-fsanitize=thread`) on a native build.
 
 ## Deliverables
 
-- AMD64 GAS source code.
-- ARM64 GAS source code.
-- A C test harness where appropriate.
-- Build and run instructions.
-- Test results for both architectures.
+- The C program with an unsynchronized and a mutex-protected version of the counter (`src/`).
+- The results of repeated runs of both versions, and the ThreadSanitizer output, in `NOTES.md`.
+- Optional: notes on the compiler-generated atomic operations for both architectures.
 - Short answers to the self-assessment questions.
-- A comparison of the two implementations.
 
 ## Self-assessment
 
@@ -71,18 +59,17 @@ Place architecture-independent C test harnesses, test data, and explanations in 
 
 ## Completion checklist
 
-- [ ] I watched and noted the relevant lecture(s).
-- [ ] I completed the conceptual work.
-- [ ] The AMD64 implementation builds and passes the tests.
-- [ ] The ARM64 implementation builds and passes the tests.
-- [ ] I tested boundary cases.
-- [ ] I documented ABI-sensitive behavior.
-- [ ] I answered the self-assessment questions.
-- [ ] I compared the two architectures.
+- [ ] I watched and noted the relevant lecture(s) in `NOTES.md`.
+- [ ] I made a first attempt at the self-assessment questions before coding.
+- [ ] I observed lost updates in the unsynchronized version, or can explain why they did not appear on my system.
+- [ ] The mutex-protected version is correct over repeated runs.
+- [ ] ThreadSanitizer reports the race in the unsynchronized version.
+- [ ] I can explain why one successful run does not prove correctness.
+- [ ] I revised my self-assessment answers after finishing.
 
 ## References
 
-Relevant CS24 concurrency lectures and CS:APP chapter 12; verify exact coverage.
+Relevant CS24 concurrency lectures and CS:APP chapter 12; record the lecture mapping in `NOTES.md`.
 
 See also:
 

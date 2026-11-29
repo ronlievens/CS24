@@ -20,9 +20,14 @@ The ABI describes argument passing, return values, register preservation, stack 
 - [GNU Assembler (GAS) documentation](https://sourceware.org/binutils/docs/as/)
 - [GAS x86-dependent features](https://sourceware.org/binutils/docs/as/i386_002dDependent.html)
 
+## Linux system calls
+
+- [`syscall(2)` man page](https://man7.org/linux/man-pages/man2/syscall.2.html): per-architecture calling conventions and register usage
+- Linux kernel source: `arch/x86/entry/syscalls/syscall_64.tbl` (system-call numbers for x86-64)
+
 ## Notes for this repository
 
 - Use GAS, not NASM or MASM.
-- The AMD64 cheatsheet uses AT&T syntax.
+- All AMD64 sources use AT&T syntax, the GAS default (no `.intel_syntax`).
 - Linux is the default operating-system target.
 - Distinguish architecture rules from ABI and operating-system rules; they are related but not interchangeable.

@@ -4,7 +4,9 @@
 
 Explore the boundary between user programs and the operating system, including process execution and system-call interfaces.
 
-**Lecture mapping:** Add the matching YouTube lecture number, title, and timestamps before starting. The playlist is the primary guide; this assignment is an original supplementary exercise.
+- **Type:** C harness plus GAS functions that invoke system calls directly, on both architectures.
+- **Textbook:** CS:APP (3rd edition), chapter 8 (§8.1–8.4).
+- **Lecture mapping:** Record the matching YouTube lecture number, title, and timestamps in `NOTES.md` (copy [`../NOTES-TEMPLATE.md`](../NOTES-TEMPLATE.md)) before starting. The playlist is the primary guide; this assignment is an original supplementary exercise.
 
 ## Learning objectives
 
@@ -20,48 +22,49 @@ Explore the boundary between user programs and the operating system, including p
 - Linux command-line basics.
 - The relevant lecture material.
 - The architecture cheatsheets in [`../../cheatsheets/`](../../cheatsheets/).
+- A working toolchain (`make doctor` reports no missing tools).
 
 ## Tasks
 
 1. Write a small C program that reports its process ID.
-2. Inspect the system calls made by the program using an appropriate tracing tool.
-3. Study a minimal assembly example that invokes a documented Linux system call on each architecture.
+2. Inspect the system calls made by the program using a tracing tool such as `strace`. For an emulated ARM64 program, use `qemu-aarch64 -strace` instead.
+3. Write assembly functions `sys_getpid` and `sys_write` for each architecture that invoke the Linux system calls directly (`syscall` on AMD64, `svc #0` on ARM64), are callable from C, and return the raw kernel result.
 4. Document the relevant syscall number, argument registers, return convention, and error handling.
 
 ## Architecture requirements
 
 ### AMD64
 
-- Implement the assembly portions using GNU Assembler (GAS).
-- Use the System V AMD64 ABI when interoperating with C.
-- Place the source and build instructions in an `amd64/` subdirectory when this assignment has architecture-specific directories.
+- Implement the assembly portions using GNU Assembler (GAS) in AT&T syntax.
+- Follow the System V AMD64 ABI when interoperating with C.
+- Put the sources in `amd64/` (`*.S`).
+- End every source file with `.section .note.GNU-stack,"",@progbits`.
 
 ### ARM64 / AArch64
 
 - Implement the equivalent behavior using GNU Assembler (GAS).
-- Use AAPCS64 when interoperating with C.
-- Place the source and build instructions in an `arm64/` subdirectory when this assignment has architecture-specific directories.
+- Follow AAPCS64 when interoperating with C.
+- Put the sources in `arm64/` (`*.S`).
+- End every source file with `.section .note.GNU-stack,"",%progbits`.
 
 ### Shared material
 
-Place architecture-independent C test harnesses, test data, and explanations in `common/` when that directory exists.
+Put the C reference implementation, the test harness (exactly one `main`), shared headers, and test data in `common/`. From the repository root, build and run with `make test A=08-processes-and-system-calls` (AMD64) and `make test ARCH=arm64 A=08-processes-and-system-calls` (ARM64).
 
 ## Test requirements
 
 - Target Linux only.
 - Use documented syscall interfaces and do not assume AMD64 and AArch64 use the same syscall numbers or register conventions.
 - Do not use privileged operations.
-- Check and explain error returns.
+- Check and explain error returns: call `sys_write` with an invalid file descriptor and verify that it returns a negative errno value (-9 for `EBADF`) rather than setting `errno`.
+- Compare `sys_getpid()` and `sys_write()` with their libc counterparts.
 
 ## Deliverables
 
-- AMD64 GAS source code.
-- ARM64 GAS source code.
-- A C test harness where appropriate.
-- Build and run instructions.
-- Test results for both architectures.
-- Short answers to the self-assessment questions.
-- A comparison of the two implementations.
+- AMD64 GAS source code (`amd64/`).
+- ARM64 GAS source code (`arm64/`).
+- The C program and the test harness that compares the assembly functions with libc (`common/`).
+- `NOTES.md` with the lecture mapping, the `strace` output of the C program, the documented system-call conventions (number, argument registers, return convention, error handling) for both architectures, test results, self-assessment answers, and a comparison of the two implementations.
 
 ## Self-assessment
 
@@ -71,18 +74,18 @@ Place architecture-independent C test harnesses, test data, and explanations in 
 
 ## Completion checklist
 
-- [ ] I watched and noted the relevant lecture(s).
-- [ ] I completed the conceptual work.
-- [ ] The AMD64 implementation builds and passes the tests.
-- [ ] The ARM64 implementation builds and passes the tests.
+- [ ] I watched and noted the relevant lecture(s) in `NOTES.md`.
+- [ ] I made a first attempt at the self-assessment questions before coding.
+- [ ] The AMD64 implementation builds and passes the tests (`make test A=08-processes-and-system-calls`).
+- [ ] The ARM64 implementation builds and passes the tests (`make test ARCH=arm64 A=08-processes-and-system-calls`).
 - [ ] I tested boundary cases.
 - [ ] I documented ABI-sensitive behavior.
-- [ ] I answered the self-assessment questions.
+- [ ] I revised my self-assessment answers after finishing the code.
 - [ ] I compared the two architectures.
 
 ## References
 
-Relevant CS24 process/system-call lectures, Linux man-pages, and architecture-specific Linux ABI documentation.
+Relevant CS24 process and system-call lectures, CS:APP §8.1–8.4, the Linux man-pages (`syscall(2)`), and architecture-specific Linux ABI documentation.
 
 See also:
 

@@ -21,6 +21,11 @@ Use AAPCS64 for argument passing, return values, register preservation, stack al
 - [GNU Assembler (GAS) documentation](https://sourceware.org/binutils/docs/as/)
 - [GAS AArch64-dependent features](https://sourceware.org/binutils/docs/as/AArch64_002dDependent.html)
 
+## Linux system calls
+
+- [`syscall(2)` man page](https://man7.org/linux/man-pages/man2/syscall.2.html): per-architecture calling conventions and register usage
+- Linux kernel source: `include/uapi/asm-generic/unistd.h` (the system-call numbers AArch64 uses)
+
 ## Notes for this repository
 
 - Use GNU `as` / GCC's GNU assembler integration.

@@ -4,7 +4,9 @@
 
 Study machine-level integer arithmetic, overflow, sign extension, zero extension, and the relationship between arithmetic instructions and C integer behavior.
 
-**Lecture mapping:** Add the matching YouTube lecture number, title, and timestamps before starting. The playlist is the primary guide; this assignment is an original supplementary exercise.
+- **Type:** C test harness plus GAS on both architectures.
+- **Textbook:** CS:APP (3rd edition), chapter 2 (§2.2–2.3) and chapter 3 (§3.5).
+- **Lecture mapping:** Record the matching YouTube lecture number, title, and timestamps in `NOTES.md` (copy [`../NOTES-TEMPLATE.md`](../NOTES-TEMPLATE.md)) before starting. The playlist is the primary guide; this assignment is an original supplementary exercise.
 
 ## Learning objectives
 
@@ -20,6 +22,7 @@ Study machine-level integer arithmetic, overflow, sign extension, zero extension
 - Linux command-line basics.
 - The relevant lecture material.
 - The architecture cheatsheets in [`../../cheatsheets/`](../../cheatsheets/).
+- A working toolchain (`make doctor` reports no missing tools).
 
 ## Tasks
 
@@ -27,40 +30,43 @@ Study machine-level integer arithmetic, overflow, sign extension, zero extension
 2. Implement bitwise AND, OR, XOR, and NOT functions.
 3. Implement logical and arithmetic right shifts where appropriate.
 4. Write tests that compare assembly results with a C reference implementation.
+5. Implement a function that reports whether a signed 64-bit addition overflows, and one that reports whether an unsigned 64-bit addition carries, using the processor flags.
+6. Implement 32-bit addition that returns a 64-bit result in two variants: zero-extended and sign-extended. Explain what happens to the upper 32 bits of the destination register on each architecture.
 
 ## Architecture requirements
 
 ### AMD64
 
-- Implement the assembly portions using GNU Assembler (GAS).
-- Use the System V AMD64 ABI when interoperating with C.
-- Place the source and build instructions in an `amd64/` subdirectory when this assignment has architecture-specific directories.
+- Implement the assembly portions using GNU Assembler (GAS) in AT&T syntax.
+- Follow the System V AMD64 ABI when interoperating with C.
+- Put the sources in `amd64/` (`*.S`).
+- End every source file with `.section .note.GNU-stack,"",@progbits`.
 
 ### ARM64 / AArch64
 
 - Implement the equivalent behavior using GNU Assembler (GAS).
-- Use AAPCS64 when interoperating with C.
-- Place the source and build instructions in an `arm64/` subdirectory when this assignment has architecture-specific directories.
+- Follow AAPCS64 when interoperating with C.
+- Put the sources in `arm64/` (`*.S`).
+- End every source file with `.section .note.GNU-stack,"",%progbits`.
 
 ### Shared material
 
-Place architecture-independent C test harnesses, test data, and explanations in `common/` when that directory exists.
+Put the C reference implementation, the test harness (exactly one `main`), shared headers, and test data in `common/`. From the repository root, build and run with `make test A=02-integer-arithmetic` (AMD64) and `make test ARCH=arm64 A=02-integer-arithmetic` (ARM64).
 
 ## Test requirements
 
 - Include zero, positive, negative, maximum, and minimum values.
-- Test shifts by 0 and by the largest valid shift count.
+- Define the valid shift-count range (0–63 for 64-bit values) and test its smallest and largest counts. In C, a shift by 64 or more is undefined behavior, and a right shift of a negative signed value is implementation-defined (arithmetic with GCC), so state what your reference implementation assumes.
 - Do not rely on undefined C behavior as the expected result.
+- Include the overflow boundaries: `INT64_MAX + 1`, `INT64_MIN - 1`, and `UINT64_MAX + 1`.
+- Compute reference results with unsigned arithmetic or `__builtin_add_overflow`, not with overflowing signed C expressions.
 
 ## Deliverables
 
-- AMD64 GAS source code.
-- ARM64 GAS source code.
-- A C test harness where appropriate.
-- Build and run instructions.
-- Test results for both architectures.
-- Short answers to the self-assessment questions.
-- A comparison of the two implementations.
+- AMD64 GAS source code (`amd64/`).
+- ARM64 GAS source code (`arm64/`).
+- A C reference implementation and test harness (`common/`).
+- `NOTES.md` with the lecture mapping, build and run commands, test results for both architectures, self-assessment answers, and a comparison of the two implementations.
 
 ## Self-assessment
 
@@ -70,18 +76,18 @@ Place architecture-independent C test harnesses, test data, and explanations in 
 
 ## Completion checklist
 
-- [ ] I watched and noted the relevant lecture(s).
-- [ ] I completed the conceptual work.
-- [ ] The AMD64 implementation builds and passes the tests.
-- [ ] The ARM64 implementation builds and passes the tests.
+- [ ] I watched and noted the relevant lecture(s) in `NOTES.md`.
+- [ ] I made a first attempt at the self-assessment questions before coding.
+- [ ] The AMD64 implementation builds and passes the tests (`make test A=02-integer-arithmetic`).
+- [ ] The ARM64 implementation builds and passes the tests (`make test ARCH=arm64 A=02-integer-arithmetic`).
 - [ ] I tested boundary cases.
 - [ ] I documented ABI-sensitive behavior.
-- [ ] I answered the self-assessment questions.
+- [ ] I revised my self-assessment answers after finishing the code.
 - [ ] I compared the two architectures.
 
 ## References
 
-CS:APP chapter 2 and relevant CS24 lectures; confirm the exact lecture mapping against the playlist.
+CS:APP chapter 2 (§2.2–2.3), chapter 3 (§3.5), and the relevant CS24 lectures; record the lecture mapping in `NOTES.md`.
 
 See also:
 

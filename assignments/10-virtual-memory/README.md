@@ -4,7 +4,9 @@
 
 Understand virtual addresses, address translation, pages, page tables, permissions, and the role of virtual memory in process isolation.
 
-**Lecture mapping:** Add the matching YouTube lecture number, title, and timestamps before starting. The playlist is the primary guide; this assignment is an original supplementary exercise.
+- **Type:** C program and observation; no assembly.
+- **Textbook:** CS:APP (3rd edition), chapter 9 (§9.1–9.8).
+- **Lecture mapping:** Record the matching YouTube lecture number, title, and timestamps in `NOTES.md` (copy [`../NOTES-TEMPLATE.md`](../NOTES-TEMPLATE.md)) before starting. The playlist is the primary guide; this assignment is an original supplementary exercise.
 
 ## Learning objectives
 
@@ -20,48 +22,34 @@ Understand virtual addresses, address translation, pages, page tables, permissio
 - Linux command-line basics.
 - The relevant lecture material.
 - The architecture cheatsheets in [`../../cheatsheets/`](../../cheatsheets/).
+- A working toolchain (`make doctor` reports no missing tools).
 
 ## Tasks
 
 1. Use a C program to print addresses of stack, heap, and global variables.
-2. Inspect process memory mappings using documented Linux interfaces.
-3. Use a debugger to inspect addresses and memory contents.
+2. Inspect process memory mappings using documented Linux interfaces (for example `/proc/self/maps` or `pmap`).
+3. Use a debugger to inspect addresses and memory contents (for example `info proc mappings` in GDB).
 4. Write a short report explaining virtual address layout and page permissions on the test system.
 
-## Architecture requirements
+## Environment requirements
 
-### AMD64
-
-- Implement the assembly portions using GNU Assembler (GAS).
-- Use the System V AMD64 ABI when interoperating with C.
-- Place the source and build instructions in an `amd64/` subdirectory when this assignment has architecture-specific directories.
-
-### ARM64 / AArch64
-
-- Implement the equivalent behavior using GNU Assembler (GAS).
-- Use AAPCS64 when interoperating with C.
-- Place the source and build instructions in an `arm64/` subdirectory when this assignment has architecture-specific directories.
-
-### Shared material
-
-Place architecture-independent C test harnesses, test data, and explanations in `common/` when that directory exists.
+- Write the program in C (`src/`) and build it natively (for example `gcc -g -Wall -Wextra -o layout src/layout.c`).
+- Run it natively. Do not use qemu-user for this assignment: the emulated process does not show the machine's real address-space layout.
+- Run experiments in a disposable environment (see the toolchain notes).
 
 ## Test requirements
 
 - Do not assume fixed virtual addresses across runs.
 - Do not deliberately access arbitrary unmapped addresses outside a controlled, disposable test.
-- Record operating system and architecture details.
+- Record operating system and architecture details, including the page size (`getconf PAGESIZE`). It is 4 KiB on typical AMD64 Linux, but ARM64 kernels may use 4, 16, or 64 KiB pages.
 - Treat observed address layouts as implementation examples, not universal rules.
 
 ## Deliverables
 
-- AMD64 GAS source code.
-- ARM64 GAS source code.
-- A C test harness where appropriate.
-- Build and run instructions.
-- Test results for both architectures.
+- The C program (`src/`).
+- The collected output of the memory mappings you inspected, as text in `NOTES.md`.
+- A short report on the virtual address layout and page permissions of the test system.
 - Short answers to the self-assessment questions.
-- A comparison of the two implementations.
 
 ## Self-assessment
 
@@ -71,18 +59,17 @@ Place architecture-independent C test harnesses, test data, and explanations in 
 
 ## Completion checklist
 
-- [ ] I watched and noted the relevant lecture(s).
-- [ ] I completed the conceptual work.
-- [ ] The AMD64 implementation builds and passes the tests.
-- [ ] The ARM64 implementation builds and passes the tests.
-- [ ] I tested boundary cases.
-- [ ] I documented ABI-sensitive behavior.
-- [ ] I answered the self-assessment questions.
-- [ ] I compared the two architectures.
+- [ ] I watched and noted the relevant lecture(s) in `NOTES.md`.
+- [ ] I made a first attempt at the self-assessment questions before coding.
+- [ ] The program builds and prints the addresses of stack, heap, and global data.
+- [ ] I inspected the process mappings and the page permissions.
+- [ ] I recorded the operating system, architecture, and page size.
+- [ ] I did not assume fixed addresses across runs.
+- [ ] I revised my self-assessment answers after finishing.
 
 ## References
 
-Relevant CS24 virtual-memory lectures and CS:APP chapter 9; verify exact coverage.
+Relevant CS24 virtual-memory lectures and CS:APP chapter 9 (§9.1–9.8); record the lecture mapping in `NOTES.md`.
 
 See also:
 

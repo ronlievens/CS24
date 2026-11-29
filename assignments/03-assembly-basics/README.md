@@ -4,7 +4,9 @@
 
 Learn the structure of assembly source, registers, instructions, labels, memory operands, assembler directives, object files, and the assemble-link-run workflow.
 
-**Lecture mapping:** Add the matching YouTube lecture number, title, and timestamps before starting. The playlist is the primary guide; this assignment is an original supplementary exercise.
+- **Type:** C test harness plus GAS on both architectures.
+- **Textbook:** CS:APP (3rd edition), chapter 3 (§3.1–3.4).
+- **Lecture mapping:** Record the matching YouTube lecture number, title, and timestamps in `NOTES.md` (copy [`../NOTES-TEMPLATE.md`](../NOTES-TEMPLATE.md)) before starting. The playlist is the primary guide; this assignment is an original supplementary exercise.
 
 ## Learning objectives
 
@@ -20,31 +22,34 @@ Learn the structure of assembly source, registers, instructions, labels, memory 
 - Linux command-line basics.
 - The relevant lecture material.
 - The architecture cheatsheets in [`../../cheatsheets/`](../../cheatsheets/).
+- A working toolchain (`make doctor` reports no missing tools).
 
 ## Tasks
 
 1. Create a minimal assembly function callable from C on AMD64.
 2. Create an equivalent AArch64 function callable from C.
 3. Implement a function that returns a constant and another that copies its argument.
-4. Build, run, and disassemble both programs.
+4. Build both programs in separate steps (compile the C file, assemble the `.S` file, link), inspect the object files with `nm`, `readelf -S`, and `objdump -d`, and disassemble the linked programs. See the toolchain notes.
 
 ## Architecture requirements
 
 ### AMD64
 
-- Implement the assembly portions using GNU Assembler (GAS).
-- Use the System V AMD64 ABI when interoperating with C.
-- Place the source and build instructions in an `amd64/` subdirectory when this assignment has architecture-specific directories.
+- Implement the assembly portions using GNU Assembler (GAS) in AT&T syntax.
+- Follow the System V AMD64 ABI when interoperating with C.
+- Put the sources in `amd64/` (`*.S`).
+- End every source file with `.section .note.GNU-stack,"",@progbits`.
 
 ### ARM64 / AArch64
 
 - Implement the equivalent behavior using GNU Assembler (GAS).
-- Use AAPCS64 when interoperating with C.
-- Place the source and build instructions in an `arm64/` subdirectory when this assignment has architecture-specific directories.
+- Follow AAPCS64 when interoperating with C.
+- Put the sources in `arm64/` (`*.S`).
+- End every source file with `.section .note.GNU-stack,"",%progbits`.
 
 ### Shared material
 
-Place architecture-independent C test harnesses, test data, and explanations in `common/` when that directory exists.
+Put the C reference implementation, the test harness (exactly one `main`), shared headers, and test data in `common/`. From the repository root, build and run with `make test A=03-assembly-basics` (AMD64) and `make test ARCH=arm64 A=03-assembly-basics` (ARM64).
 
 ## Test requirements
 
@@ -54,13 +59,10 @@ Place architecture-independent C test harnesses, test data, and explanations in 
 
 ## Deliverables
 
-- AMD64 GAS source code.
-- ARM64 GAS source code.
-- A C test harness where appropriate.
-- Build and run instructions.
-- Test results for both architectures.
-- Short answers to the self-assessment questions.
-- A comparison of the two implementations.
+- AMD64 GAS source code (`amd64/`).
+- ARM64 GAS source code (`arm64/`).
+- A C reference implementation and test harness (`common/`).
+- `NOTES.md` with the lecture mapping, build and run commands, test results for both architectures, self-assessment answers, and a comparison of the two implementations.
 
 ## Self-assessment
 
@@ -70,18 +72,18 @@ Place architecture-independent C test harnesses, test data, and explanations in 
 
 ## Completion checklist
 
-- [ ] I watched and noted the relevant lecture(s).
-- [ ] I completed the conceptual work.
-- [ ] The AMD64 implementation builds and passes the tests.
-- [ ] The ARM64 implementation builds and passes the tests.
+- [ ] I watched and noted the relevant lecture(s) in `NOTES.md`.
+- [ ] I made a first attempt at the self-assessment questions before coding.
+- [ ] The AMD64 implementation builds and passes the tests (`make test A=03-assembly-basics`).
+- [ ] The ARM64 implementation builds and passes the tests (`make test ARCH=arm64 A=03-assembly-basics`).
 - [ ] I tested boundary cases.
 - [ ] I documented ABI-sensitive behavior.
-- [ ] I answered the self-assessment questions.
+- [ ] I revised my self-assessment answers after finishing the code.
 - [ ] I compared the two architectures.
 
 ## References
 
-Relevant CS24 assembly lectures, GNU GAS documentation, and CS:APP chapter 3; verify the lecture order.
+Relevant CS24 assembly lectures, the GNU GAS documentation, and CS:APP chapter 3 (§3.1–3.4); record the lecture mapping in `NOTES.md`.
 
 See also:
 

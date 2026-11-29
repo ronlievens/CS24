@@ -4,7 +4,9 @@
 
 Understand why memory is hierarchical and how locality affects program performance.
 
-**Lecture mapping:** Add the matching YouTube lecture number, title, and timestamps before starting. The playlist is the primary guide; this assignment is an original supplementary exercise.
+- **Type:** C benchmark; GAS traversal optional.
+- **Textbook:** CS:APP (3rd edition), chapter 6.
+- **Lecture mapping:** Record the matching YouTube lecture number, title, and timestamps in `NOTES.md` (copy [`../NOTES-TEMPLATE.md`](../NOTES-TEMPLATE.md)) before starting. The playlist is the primary guide; this assignment is an original supplementary exercise.
 
 ## Learning objectives
 
@@ -20,6 +22,7 @@ Understand why memory is hierarchical and how locality affects program performan
 - Linux command-line basics.
 - The relevant lecture material.
 - The architecture cheatsheets in [`../../cheatsheets/`](../../cheatsheets/).
+- A working toolchain (`make doctor` reports no missing tools).
 
 ## Tasks
 
@@ -28,40 +31,28 @@ Understand why memory is hierarchical and how locality affects program performan
 3. Inspect compiler output to understand whether the loop was optimized.
 4. Optionally write an assembly traversal for AMD64 and ARM64 and compare it with the C version.
 
-## Architecture requirements
+## Environment requirements
 
-### AMD64
-
-- Implement the assembly portions using GNU Assembler (GAS).
-- Use the System V AMD64 ABI when interoperating with C.
-- Place the source and build instructions in an `amd64/` subdirectory when this assignment has architecture-specific directories.
-
-### ARM64 / AArch64
-
-- Implement the equivalent behavior using GNU Assembler (GAS).
-- Use AAPCS64 when interoperating with C.
-- Place the source and build instructions in an `arm64/` subdirectory when this assignment has architecture-specific directories.
-
-### Shared material
-
-Place architecture-independent C test harnesses, test data, and explanations in `common/` when that directory exists.
+- Write the benchmark in C (`src/`) and build it with optimization (for example `gcc -O2 -g -Wall -Wextra -o bench src/bench.c`). Also look at the unoptimized or `-S` output to compare.
+- Run benchmarks natively on the machine you report. Do not run them under qemu-user, which does not model caches.
+- If you write the optional assembly traversal, follow the AMD64 and ARM64 requirements of the earlier assignments (sources in `amd64/` and `arm64/`, the ABI, and the GNU-stack note).
 
 ## Test requirements
 
 - Use arrays larger than the last-level cache when practical.
 - Warm up the benchmark and repeat measurements.
-- Report machine, compiler, flags, and array sizes.
+- Time with `clock_gettime(CLOCK_MONOTONIC)` and report the minimum or median of several runs.
+- Make sure the measured loop is not optimized away: check the compiler output and consume the result (for example by printing it).
+- Report machine (including cache sizes, for example from `lscpu`), compiler, flags, and array sizes.
 - Do not claim a performance difference without repeatable measurements.
 
 ## Deliverables
 
-- AMD64 GAS source code.
-- ARM64 GAS source code.
-- A C test harness where appropriate.
-- Build and run instructions.
-- Test results for both architectures.
+- The C benchmark source (`src/`).
+- The measurement methodology and results, including machine and compiler details, in `NOTES.md`.
+- An analysis of the compiler output for the benchmark loop.
+- Optional: GAS traversals for AMD64 and ARM64 with a comparison against the C version.
 - Short answers to the self-assessment questions.
-- A comparison of the two implementations.
 
 ## Self-assessment
 
@@ -71,18 +62,18 @@ Place architecture-independent C test harnesses, test data, and explanations in 
 
 ## Completion checklist
 
-- [ ] I watched and noted the relevant lecture(s).
-- [ ] I completed the conceptual work.
-- [ ] The AMD64 implementation builds and passes the tests.
-- [ ] The ARM64 implementation builds and passes the tests.
-- [ ] I tested boundary cases.
-- [ ] I documented ABI-sensitive behavior.
-- [ ] I answered the self-assessment questions.
-- [ ] I compared the two architectures.
+- [ ] I watched and noted the relevant lecture(s) in `NOTES.md`.
+- [ ] I made a first attempt at the self-assessment questions before coding.
+- [ ] The benchmark builds and runs.
+- [ ] I measured repeatedly and recorded the methodology and machine details.
+- [ ] I inspected the compiler output for the measured loop.
+- [ ] My conclusions are supported by repeatable measurements.
+- [ ] I revised my self-assessment answers after finishing.
+- [ ] Optional: I compared an assembly traversal with the C version on both architectures.
 
 ## References
 
-Relevant CS24 cache/memory lectures and CS:APP chapter 6; verify exact coverage.
+Relevant CS24 cache and memory lectures and CS:APP chapter 6; record the lecture mapping in `NOTES.md`.
 
 See also:
 

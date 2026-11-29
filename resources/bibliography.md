@@ -3,18 +3,18 @@
 ## Primary course material
 
 1. CS24 lecture playlist: [YouTube – CS24](https://www.youtube.com/playlist?list=PL3swII2vlVoXiqUBV524pKEsP1iBN4UBU)
-2. CS24 course website: [com.puter.systems/26fa](https://com.puter.systems/26fa/)
+2. CS24 course website: [Introduction to Computing Systems (Fall 2020)](https://com.puter.systems/20fa/)
 
-The YouTube playlist is the primary source for lecture order and course coverage. The course website is supplementary. Record the exact lecture title and timestamp relevant to each assignment as you work through the course.
+The YouTube playlist is the primary source for lecture order and course coverage. The course website is supplementary. Record the exact lecture title and timestamp relevant to each assignment in that assignment's `NOTES.md`.
 
 ## Textbook
 
 Bryant, R. E., and O'Hallaron, D. R. *Computer Systems: A Programmer's Perspective*, 3rd Edition. Pearson.
 
-- [Book PDF link supplied by the learner](https://github.com/Sorosliu1029/Books/blob/master/Computer%20Systems%20A%20Programmers%20Perspective%20(3rd).pdf)
+- [CS:APP – official book site](https://csapp.cs.cmu.edu/)
 - [Publisher information](https://www.pearson.com/)
 
-Use the textbook as a supporting explanation and reference. The lecture playlist remains the primary guide for this repository.
+Use the textbook as a supporting explanation and reference. The lecture playlist remains the primary guide for this repository. Section numbers cited in this repository refer to the 3rd edition.
 
 ## AMD64
 
@@ -27,6 +27,11 @@ Use the textbook as a supporting explanation and reference. The lecture playlist
 - [Arm Architecture Reference Manual](https://developer.arm.com/documentation/ddi0487/latest/)
 - [Arm A64 Instruction Set Architecture](https://developer.arm.com/documentation/ddi0602/latest/)
 - [Arm ABI specifications (AAPCS64)](https://github.com/ARM-software/abi-aa)
+
+## Linux
+
+- [Linux man-pages](https://man7.org/linux/man-pages/): system calls (section 2), library functions (section 3), `proc(5)`
+- [`syscall(2)`](https://man7.org/linux/man-pages/man2/syscall.2.html): system-call conventions per architecture
 
 ## GNU tools
 

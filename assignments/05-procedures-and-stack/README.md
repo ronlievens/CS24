@@ -4,7 +4,9 @@
 
 Understand function calls, return addresses, argument passing, caller-saved and callee-saved registers, stack frames, and ABI requirements.
 
-**Lecture mapping:** Add the matching YouTube lecture number, title, and timestamps before starting. The playlist is the primary guide; this assignment is an original supplementary exercise.
+- **Type:** C test harness plus GAS on both architectures.
+- **Textbook:** CS:APP (3rd edition), chapter 3 (§3.7).
+- **Lecture mapping:** Record the matching YouTube lecture number, title, and timestamps in `NOTES.md` (copy [`../NOTES-TEMPLATE.md`](../NOTES-TEMPLATE.md)) before starting. The playlist is the primary guide; this assignment is an original supplementary exercise.
 
 ## Learning objectives
 
@@ -20,6 +22,7 @@ Understand function calls, return addresses, argument passing, caller-saved and 
 - Linux command-line basics.
 - The relevant lecture material.
 - The architecture cheatsheets in [`../../cheatsheets/`](../../cheatsheets/).
+- A working toolchain (`make doctor` reports no missing tools).
 
 ## Tasks
 
@@ -27,41 +30,41 @@ Understand function calls, return addresses, argument passing, caller-saved and 
 2. Write a function that calls another assembly function.
 3. Save and restore any callee-saved registers that your implementation modifies.
 4. Draw the stack layout for a function that saves registers and allocates local storage.
+5. Write a function that takes more integer arguments than fit in registers (more than six on AMD64, more than eight on ARM64) and returns a weighted combination of all of them.
 
 ## Architecture requirements
 
 ### AMD64
 
-- Implement the assembly portions using GNU Assembler (GAS).
-- Use the System V AMD64 ABI when interoperating with C.
-- Place the source and build instructions in an `amd64/` subdirectory when this assignment has architecture-specific directories.
+- Implement the assembly portions using GNU Assembler (GAS) in AT&T syntax.
+- Follow the System V AMD64 ABI when interoperating with C.
+- Put the sources in `amd64/` (`*.S`).
+- End every source file with `.section .note.GNU-stack,"",@progbits`.
 
 ### ARM64 / AArch64
 
 - Implement the equivalent behavior using GNU Assembler (GAS).
-- Use AAPCS64 when interoperating with C.
-- Place the source and build instructions in an `arm64/` subdirectory when this assignment has architecture-specific directories.
+- Follow AAPCS64 when interoperating with C.
+- Put the sources in `arm64/` (`*.S`).
+- End every source file with `.section .note.GNU-stack,"",%progbits`.
 
 ### Shared material
 
-Place architecture-independent C test harnesses, test data, and explanations in `common/` when that directory exists.
+Put the C reference implementation, the test harness (exactly one `main`), shared headers, and test data in `common/`. From the repository root, build and run with `make test A=05-procedures-and-stack` (AMD64) and `make test ARCH=arm64 A=05-procedures-and-stack` (ARM64).
 
 ## Test requirements
 
 - Follow the System V AMD64 ABI and AAPCS64.
 - Maintain required stack alignment at call boundaries.
 - Preserve the return address when an AArch64 function makes a nested call.
-- Test functions with enough arguments to exercise stack-passed arguments if included.
+- Test the many-argument function with a different value in every argument, so swapped or dropped arguments are detected.
 
 ## Deliverables
 
-- AMD64 GAS source code.
-- ARM64 GAS source code.
-- A C test harness where appropriate.
-- Build and run instructions.
-- Test results for both architectures.
-- Short answers to the self-assessment questions.
-- A comparison of the two implementations.
+- AMD64 GAS source code (`amd64/`).
+- ARM64 GAS source code (`arm64/`).
+- A C reference implementation and test harness (`common/`).
+- `NOTES.md` with the lecture mapping, build and run commands, test results for both architectures, self-assessment answers, and a comparison of the two implementations.
 
 ## Self-assessment
 
@@ -71,18 +74,18 @@ Place architecture-independent C test harnesses, test data, and explanations in 
 
 ## Completion checklist
 
-- [ ] I watched and noted the relevant lecture(s).
-- [ ] I completed the conceptual work.
-- [ ] The AMD64 implementation builds and passes the tests.
-- [ ] The ARM64 implementation builds and passes the tests.
+- [ ] I watched and noted the relevant lecture(s) in `NOTES.md`.
+- [ ] I made a first attempt at the self-assessment questions before coding.
+- [ ] The AMD64 implementation builds and passes the tests (`make test A=05-procedures-and-stack`).
+- [ ] The ARM64 implementation builds and passes the tests (`make test ARCH=arm64 A=05-procedures-and-stack`).
 - [ ] I tested boundary cases.
 - [ ] I documented ABI-sensitive behavior.
-- [ ] I answered the self-assessment questions.
+- [ ] I revised my self-assessment answers after finishing the code.
 - [ ] I compared the two architectures.
 
 ## References
 
-Relevant CS24 procedure/stack lectures, CS:APP chapter 3, System V AMD64 ABI, and AAPCS64.
+Relevant CS24 procedure and stack lectures, CS:APP chapter 3 (§3.7), the System V AMD64 ABI, and AAPCS64.
 
 See also:
 
